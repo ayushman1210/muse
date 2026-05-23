@@ -1,0 +1,20 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+
+func handle(w http.ResponseWriter, r *http.Request){
+		w.Write([]byte("hello from Ayushman"))
+	}
+
+func main(){
+	server:=http.NewServeMux()
+	server.HandleFunc("/hello", handle)
+err:=http.ListenAndServe(":3333",server)
+	if err==nil {
+		fmt.Println("error while opening ")
+	}
+}
