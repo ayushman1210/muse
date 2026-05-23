@@ -13,6 +13,9 @@ func handle(w http.ResponseWriter, r *http.Request){
 func main(){
 	server:=http.NewServeMux()
 	server.HandleFunc("/hello", handle)
+
+	fs:=http.FileServer(http.Dir("./public"))
+	server.Handle("/",fs)
 err:=http.ListenAndServe(":3333",server)
 	if err==nil {
 		fmt.Println("error while opening ")
